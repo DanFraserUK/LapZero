@@ -2,6 +2,13 @@
 
 What's new in each LapZero release, newest first.
 
+## v2026.12.07
+
+- Fixed: iRacing could crash on some NVIDIA cards, with the screen freezing and "VK_ERROR_DEVICE_LOST" in the log (issue 7).  Descriptor heaps, a newer DXVK feature, now go off on NVIDIA drivers 595.84 and newer.  It's checked at every launch, so a driver update is covered without opening LapZero.  If you've set a heap setting in your own `DXVK_CONFIG`, yours wins.
+- New launch helper.  iRacing's launch options become one short line, `~/.local/bin/lapzero-launch %command%`, with any settings of your own kept in front.  LapZero keeps the helper's settings itself, so future changes like this fix won't need a new paste.  The launch options check says what will change and why before anything does, and an Apply button makes the change.
+- New "Worth a look" marks.  When an update changes something you've already set up, a glowing star marks it on Setup and Launch iRacing, and on the row itself, until it's dealt with.
+- The Logs page and Overview show what the last launch used: heaps on or off, the EAC block and the Proton log.  Handy when asking for help.
+
 ## v2026.11.21.1
 
 - The EAC Linux v2 checks are open to everyone, as a read-only preview.  See how ready your PC is for Easy Anti-Cheat Linux v2.  LapZero changes nothing.  The Check signed boot files button reads your EAC kernel's and loader's signatures, and the TPM's boot record, after showing you every command it runs.
